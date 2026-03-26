@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LinguaWorld</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <h1 class="logo">LinguaWorld</h1>
+
+      <nav class="nav">
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="langauges.html">Languages</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="langauges.html" class="cta-btn">Start Learning</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content container">
+      <div class="hero-left">
+        <h1>Explore 7000+ Languages</h1>
+        <p class="lead">Immersive lessons, AI personalization, and ultra‑graphic experiences for desktop users.</p>
+        <div class="hero-actions">
+          <a href="languages.html" class="btn primary">Start Now</a>
+          <a href="about.html" class="btn ghost">Learn More</a>
+        </div>
+
+        <ul class="hero-features">
+          <li><strong>AI Powered</strong> adaptive lessons</li>
+          <li><strong>Interactive</strong> speaking and listening tools</li>
+          <li><strong>Global</strong> coverage across 195 countries</li>
+        </ul>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <h3>Quick Stats</h3>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="stat-value" data-target="7000">0</div>
+              <div class="stat-label">Languages</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" data-target="195">0</div>
+              <div class="stat-label">Countries</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" data-target="8000000000">0</div>
+              <div class="stat-label">People</div>
+            </div>
+          </div>
+
+          <div class="top-langs">
+            <h4>Top Languages</h4>
+            <div class="lang-list">
+              <div class="lang"><span>English</span><small>1.5B</small></div>
+              <div class="lang"><span>Spanish</span><small>560M</small></div>
+              <div class="lang"><span>Chinese</span><small>1B+</small></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LANGUAGES PREVIEW -->
+  <section class="languages">
+    <div class="container">
+      <h2>Top Languages</h2>
+
+      <div class="grid">
+        <a class="card" href="languages.html#english">
+          <div class="card-inner">
+            <h3>English</h3>
+            <p>1.5B speakers</p>
+          </div>
+        </a>
+
+        <a class="card" href="languages.html#spanish">
+          <div class="card-inner">
+            <h3>Spanish</h3>
+            <p>560M speakers</p>
+          </div>
+        </a>
+
+        <a class="card" href="languages.html#chinese">
+          <div class="card-inner">
+            <h3>Chinese</h3>
+            <p>1B+ speakers</p>
+          </div>
+        </a>
+
+        <a class="card" href="languages.html#arabic">
+          <div class="card-inner">
+            <h3>Arabic</h3>
+            <p>400M speakers</p>
+          </div>
+        </a>
+
+        <a class="card" href="languages.html#russian">
+          <div class="card-inner">
+            <h3>Russian</h3>
+            <p>250M speakers</p>
+          </div>
+        </a>
+
+        <a class="card" href="languages.html#french">
+          <div class="card-inner">
+            <h3>French</h3>
+            <p>300M speakers</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="container">
+      <div class="feature">
+        <h3>Interactive Lessons</h3>
+        <p>Practice speaking, writing and listening with real-time feedback.</p>
+      </div>
+      <div class="feature">
+        <h3>AI Powered</h3>
+        <p>Personalized paths adapt to your pace and goals.</p>
+      </div>
+      <div class="feature">
+        <h3>Fast Progress</h3>
+        <p>Focused exercises and spaced repetition for faster retention.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Ready to start your language journey?</h2>
+      <a href="langauges.html" class="btn primary large">Get Started</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 LinguaWorld</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const nodes = document.querySelectorAll('.stat-value');
+      nodes.forEach(node => {
+        const targetRaw = node.getAttribute('data-target') || '0';
+        const target = Number(targetRaw.replace(/[^0-9]/g, '')) || 0;
+        const isBig = targetRaw.length > 6;
+        let start = 0;
+        const duration = 1400;
+        const stepTime = Math.max(16, Math.floor(duration / (target || 1)));
+        const startTime = performance.now();
+
+        function tick(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const value = Math.floor(progress * target);
+          node.textContent = isBig ? formatBig(value) : value;
+          if (progress < 1) requestAnimationFrame(tick);
+          else node.textContent = isBig ? formatBig(target) : target;
+        }
+
+        function formatBig(n) {
+          if (n >= 1e9) return (n / 1e9).toFixed(1) + 'B';
+          if (n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+          if (n >= 1e3) return (n / 1e3).toFixed(1) + 'K';
+          return n;
+        }
+
+        requestAnimationFrame(tick);
+      });
+    })();
+
+    (function () {
+      const card = document.querySelector('.hero-card');
+      if (!card) return;
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    })();
+  </script>
+</body>
+</html>
